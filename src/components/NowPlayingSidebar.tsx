@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Play, Pause, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Zap, Heart, ListMusic, Volume1, VolumeX, X, Info, ExternalLink, Share2, MoreHorizontal } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Zap, Heart, ListMusic, Volume1, VolumeX, X, Info, ExternalLink, Share2, MoveHorizontal as MoreHorizontal } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
 
@@ -55,11 +55,6 @@ export default function NowPlayingSidebar({
           <button className="p-2 text-gray-400 hover:text-white transition-colors">
             <MoreHorizontal className="w-5 h-5" />
           </button>
-          {onClose && (
-            <button onClick={onClose} className="p-2 text-gray-400 hover:text-white transition-colors">
-              <X className="w-5 h-5" />
-            </button>
-          )}
         </div>
       </div>
 
@@ -213,6 +208,14 @@ export default function NowPlayingSidebar({
               <ExternalLink className="w-4 h-4" />
               Resources
             </button>
+            {onClose && (
+              <button
+                onClick={onClose}
+                className="p-3 text-gray-400 hover:text-white transition-colors hover:bg-white/5 rounded-full"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
       </div>
